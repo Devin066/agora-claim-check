@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Agora UI 2027 — technical register, dark chrome.
+ * The room is always dark (html.dark is set in app/layout.tsx).
+ * shadcn-style HSL tokens below are the Agora UI 2027 dark values converted to
+ * HSL so the sample's existing utility classes (bg-card, border-border, …)
+ * restyle without editing call sites. Raw --ds-* values sit alongside them.
+ */
+:root,
+html.dark {
+  color-scheme: dark;
+
+  /* --- Agora UI 2027 raw tokens (dark) --- */
+  --ds-canvas: #050708;
+  --ds-canvas-alt: #0f1214;
+  --ds-panel: #060a0d;
+  --ds-ink: #eef4f7;
+  --ds-quiet: #eef4f79e;
+  --ds-line: #d3ebf729;
+  --ds-line-strong: #ffffff38;
+  --ds-signal: #50c2ff;
+  --ds-action: #168cff;
+  --ds-scrim: rgba(5, 7, 8, 0.78);
+  --ds-chart-series: #168cff;
+  --ds-chart-cursor: rgba(255, 255, 255, 0.06);
+
+  /* Semantic status (dark values) */
+  --ds-success: #5fd3a4;
+  --ds-warning: #e0b45c;
+  --ds-danger: #ff7b7b;
+  --ds-neutral: #b3b3b3;
+
+  /* Motion — three durations, two curves */
+  --ds-fast: 0.2s;
+  --ds-standard: 0.36s;
+  --ds-slow: 0.6s;
+  --ds-ease-standard: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ds-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ds-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --ds-radius-technical: 2px;
+
+  /* --- shadcn aliases mapped onto the tokens above --- */
+  --background: 200 23% 3%; /* #050708 */
+  --surface: 204 14% 7%; /* #0F1214 */
+  --surface-elevated: 204 14% 7%;
+  --card: 206 37% 4%; /* #060A0D */
+  --card-foreground: 200 38% 95%;
+  --popover: 204 14% 7%;
+  --popover-foreground: 200 38% 95%;
+  --muted: 204 14% 7%;
+  --muted-foreground: 200 4% 62%; /* quiet ink flattened on canvas */
+  --border: 200 7% 16%; /* --ds-line flattened on canvas */
+  --input: 210 2% 24%; /* --ds-line-strong: controls need 3:1 */
+  --foreground: 200 38% 95%; /* #EEF4F7 */
+  --primary: 201 100% 66%; /* #50C2FF signal */
+  --primary-foreground: 200 23% 3%;
+  --secondary: 204 14% 7%;
+  --secondary-foreground: 200 38% 95%;
+  --accent: 201 100% 66%;
+  --accent-foreground: 200 23% 3%;
+  --destructive: 0 100% 74%; /* #FF7B7B */
+  --destructive-foreground: 200 23% 3%;
+  --ring: 201 100% 66%;
+  --radius: 2px;
+
+  --chart-1: 211 100% 54%;
+  --chart-2: 200 4% 62%;
+  --chart-3: 210 2% 24%;
+  --chart-4: 0 100% 74%;
+  --chart-5: 156 57% 60%;
+
+  --sidebar-background: 206 37% 4%;
+  --sidebar-foreground: 200 38% 95%;
+  --sidebar-primary: 201 100% 66%;
+  --sidebar-primary-foreground: 200 23% 3%;
+  --sidebar-accent: 204 14% 7%;
+  --sidebar-accent-foreground: 200 38% 95%;
+  --sidebar-border: 200 7% 16%;
+  --sidebar-ring: 201 100% 66%;
+
+  /* Agent visualizer ramp: signal blue through to quiet ink */
+  --viz-stop-1: 201 100% 66%;
+  --viz-stop-2: 211 100% 54%;
+  --viz-stop-3: 200 38% 85%;
+
+  /*
+   * MiSansLatin is the system face, but it is Xiaomi's typeface and its use here
+   * is a licensing decision. This stack uses the documented fallbacks.
+   */
+  --font-sans: 'MiSansLatin', 'MiSans', 'Helvetica Neue', -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: var(--ds-ink);
+  background-color: var(--ds-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hierarchy comes from size and negative tracking, not weight. */
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+h1 {
+  letter-spacing: -0.045em;
+}
+
+/* The technical register — every label on the console. */
+.ds-eyebrow {
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--ds-quiet);
+}
+
+.ds-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--ds-signal);
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* --- Entrance grammar: fade + 8px rise, transform 1.2x the opacity --- */
+@keyframes ds-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ds-rise {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation:
+    ds-fade var(--ds-standard) var(--ds-ease-enter) both,
+    ds-rise 0.432s var(--ds-ease-enter) both;
+}
+.animate-fade-up-d1 {
+  animation-delay: 40ms;
+}
+.animate-fade-up-d2 {
+  animation-delay: 80ms;
+}
+.animate-fade-up-d3 {
+  animation-delay: 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --- MicButtonWithVisualizer: force a true circle (genuinely round) --- */
+.conversation-mic-host {
+  flex-shrink: 0;
+}
+.conversation-mic-host > button {
+  aspect-ratio: 1 / 1;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  max-width: 2.75rem;
+  max-height: 2.75rem;
+  border-radius: 9999px;
+  padding: 0;
+  box-sizing: border-box;
+  overflow: visible;
+}

@@ -1,0 +1,32 @@
+# Claim Check — Repo Card
+
+> Voice agent that questions a claim, or gives feedback on a shared video. Extends the official Agora Next.js quickstart.
+
+## Identity
+
+| Field | Value |
+| --- | --- |
+| Repo | `Devin066/agora-claim-check` |
+| Type | `frontend-app` |
+| Language | TypeScript, Next.js 16 App Router, React 19 |
+| Deploy Target | Local Node.js dev server, Vercel |
+| Owner | Devin066 |
+| Recipe Role | extension of `AgoraIO-Conversational-AI/agent-quickstart-nextjs` |
+| Recipe Version | 0.1.0 |
+| Recipe Status | experimental |
+| Last Reviewed | 2026-12-23 |
+
+## L1 — Summaries
+
+The Audience column helps agents prioritise: **Use** = consuming the repo behavior, **Maintain** = changing internals.
+
+| File | Purpose | Audience |
+| --- | --- | --- |
+| [01_setup](L1/01_setup.md) | Environment setup, quick commands, env vars, verification safety | Use & Maintain |
+| [02_architecture](L1/02_architecture.md) | End-to-end runtime architecture and data flow | Maintain |
+| [03_code_map](L1/03_code_map.md) | Directory/module map and ownership boundaries | Maintain |
+| [04_conventions](L1/04_conventions.md) | Coding conventions, lifecycle patterns, and doc sync rules | Maintain |
+| [05_workflows](L1/05_workflows.md) | Common task recipes (run, modify, validate, ship) | Use & Maintain |
+| [06_interfaces](L1/06_interfaces.md) | API contracts, event payloads, env contracts | Use & Maintain |
+| [07_gotchas](L1/07_gotchas.md) | High-impact pitfalls and known failure modes | Maintain |
+| [08_security](L1/08_security.md) | Secret handling, trust boundaries, auth/token model | Maintain |
